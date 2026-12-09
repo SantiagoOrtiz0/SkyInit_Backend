@@ -16,6 +16,8 @@ const pool = mysql.createPool({
     password: Deno.env.get("DB_PASS") ?? "",
     database: (Deno.env.get("DB_NAME") ?? "skyinit").trim(),
     connectionLimit: 10,
+    // Bases de datos en la nube (TiDB Cloud, etc.) exigen conexion cifrada: DB_SSL=true
+    ...(Deno.env.get("DB_SSL") === "true" ? { ssl: { rejectUnauthorized: false } } : {}),
 });
 
 // Todas las fechas se manejan en UTC: Drizzle escribe y lee las columnas datetime en UTC,
