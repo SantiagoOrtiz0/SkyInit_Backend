@@ -18,7 +18,9 @@ import dashboardRouter from "./Router/dashboardRouter.ts";
 import { funcionesRouter } from "./Router/funcionesRouter.ts";
 import { iniciarRecordatorios } from "./services/recordatorios.ts";
 
-const app = new Application();
+// proxy: true -> en Render el HTTPS termina en su balanceador; asi Oak lee X-Forwarded-Proto/For
+// y permite las cookies seguras (Secure) y conoce la IP real del cliente.
+const app = new Application({ proxy: true });
 
 app.use(oakCors({
     origin: Deno.env.get("FRONTEND_URL") ?? "http://localhost:4321",
