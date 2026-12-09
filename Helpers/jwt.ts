@@ -37,6 +37,8 @@ export function setTokenCookie(ctx: Context, token: string): void {
     ctx.cookies.set(COOKIE_NAME, token, {
         httpOnly: true,
         secure: IS_PROD,
+        // En Render el HTTPS termina en el balanceador y llega por HTTP interno: permitir cookie Secure igual
+        ignoreInsecure: true,
         sameSite: "lax",
         maxAge: TOKEN_EXPIRY_SECONDS,
         path: "/",

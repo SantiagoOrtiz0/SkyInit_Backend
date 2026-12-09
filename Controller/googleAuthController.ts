@@ -48,7 +48,7 @@ export async function googleCanjear(ctx: Context) {
 export async function googleLogin(ctx: Context) {
     const state = crypto.randomUUID();
     await ctx.cookies.set(STATE_COOKIE, state, {
-        httpOnly: true, secure: IS_PROD, sameSite: "lax", maxAge: 600, path: "/auth/google",
+        httpOnly: true, secure: IS_PROD, ignoreInsecure: true, sameSite: "lax", maxAge: 600, path: "/auth/google",
     });
     const params = new URLSearchParams({
         state,
